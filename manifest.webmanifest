@@ -1,7 +1,7 @@
 {
-  "name": "iMachinery Site Visit Report",
-  "short_name": "iMachinery",
-  "description": "Official Site Visit Report application",
+  "name": "iMachinery Operations Portal",
+  "short_name": "iMachinery Operations",
+  "description": "Official iMachinery Operations Portal",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
