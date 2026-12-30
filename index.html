@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>iMachinery Site Visit Report</title>
+<title>iMachinery Operations Portal</title>
 <style>
 :root{--bg:#eef3f7;--card:#fff;--tx:#17212b;--mu:#62707e;--bd:#d3dde6;--ac:#066699;--ac2:#0a84c6;--lab:#e6eef4;--dn:#c0392b;--sh:0 1px 2px rgba(10,40,70,.06),0 8px 24px rgba(10,40,70,.08);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -130,6 +130,26 @@ h2{break-after:avoid;page-break-after:avoid}
 .pdfstage .ph{width:calc(50% - 3px)}
 .pdfstage .ph img{display:block;width:100%;height:60mm;object-fit:contain;background:#f4f7fa;border:1px solid #d3dde6;border-radius:0}
 </style>
+<style>
+/* iMachinery Operations Portal home screen */
+#portalHome{display:none;max-width:980px;margin:0 auto;padding:34px 20px 56px}
+.portal-intro{text-align:center;margin:10px auto 30px;max-width:680px}
+.portal-kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:700;margin:0 0 10px}
+.portal-intro h2{background:none;color:var(--tx);padding:0;margin:0;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.035em;text-transform:none}
+.portal-intro p{color:var(--mu);margin:12px 0 0;font-size:1rem}
+.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;margin:0 auto}
+.portal-tile{appearance:none;text-align:left;min-height:190px;padding:24px;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:flex-start;gap:14px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.portal-tile:not(:disabled):hover{transform:translateY(-3px);border-color:var(--ac2);box-shadow:0 10px 28px rgba(10,40,70,.12)}
+.portal-tile:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+.portal-tile:disabled{opacity:.72;cursor:not-allowed}
+.portal-icon{width:48px;height:48px;border-radius:14px;background:var(--lab);color:var(--ac);display:grid;place-items:center;font-size:1.35rem;font-weight:800}
+.portal-tile strong{font-size:1.08rem;letter-spacing:-.01em}
+.portal-tile small{color:var(--mu);font-size:.88rem;line-height:1.45}
+.portal-status{margin-top:auto;color:var(--mu);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.portal-footer{text-align:center;color:var(--mu);font-size:.82rem;margin:26px 0 0}
+#portalBack{margin:14px 0 0}
+@media(max-width:680px){.portal-grid{grid-template-columns:1fr}.portal-tile{min-height:145px}.portal-intro{text-align:left}}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#066699"></head>
 <body>
 
@@ -163,7 +183,36 @@ h2{break-after:avoid;page-break-after:avoid}
 <div class="lh"><img class="embimg lhwm" alt=""><div class="lhbar"></div><img class="logoimg lhlogo" alt="iMachinery"><div class="lhtitle">SITE VISIT REPORT</div></div>
 <div class="lhf"><div>Villa 259 front of Manchester International School, El Yasmeen District, First Settlement P.O. BOX 11865 &ndash; Cairo - Egypt</div><div>info@imachinery-eg.com &nbsp;|&nbsp; imachinery-eg.com &nbsp;|&nbsp; +202 22 476 777 &nbsp;|&nbsp; +202 22 476 888</div></div>
 <header><div class="hero"><div><img class="logoimg sitelogo" alt="iMachinery"><h1 id="co">Site Visit Report</h1><p>I Machinery &middot; For heavy equipment &amp; services</p></div><div class="who" id="who"></div></div></header>
+<main id="portalHome" aria-label="iMachinery Operations Portal">
+  <div class="portal-intro">
+    <p class="portal-kicker">Service &amp; Operations Management</p>
+    <h2>iMachinery Operations Portal</h2>
+    <p>Select the document you would like to create.</p>
+  </div>
+  <div class="portal-grid">
+    <button class="portal-tile" type="button" onclick="openSvrModule('site-visit')">
+      <span class="portal-icon" aria-hidden="true">SV</span>
+      <strong>Site Visit Report</strong>
+      <small>Create, save and manage service visit reports.</small>
+      <span class="portal-status">Available</span>
+    </button>
+    <button class="portal-tile" type="button" disabled aria-disabled="true">
+      <span class="portal-icon" aria-hidden="true">DN</span>
+      <strong>Delivery Note</strong>
+      <small>Delivery documentation and item handover.</small>
+      <span class="portal-status">Coming soon</span>
+    </button>
+    <button class="portal-tile" type="button" disabled aria-disabled="true">
+      <span class="portal-icon" aria-hidden="true">PDI</span>
+      <strong>Pre-Delivery Inspection</strong>
+      <small>Equipment inspection and readiness checklist.</small>
+      <span class="portal-status">Coming soon</span>
+    </button>
+  </div>
+  <p class="portal-footer">Access your operational forms and manage service documentation in one place.</p>
+</main>
 <main id="appMain" style="display:none">
+<div class="no-print" style="max-width:820px;margin:12px auto 0;padding:0 16px"><button id="portalBack" type="button" onclick="showPortalHome()">← Back to Home</button></div>
 <section class="card"><h2>Visit details</h2><div class="cb"><div class="g"><div class="f"><label for="job">Job / Ticket No.</label><input id="job"></div><div class="f"><label for="date">Date</label><input id="date" type="date"></div><div class="f w"><label for="cust">Customer</label><select id="cust"><option value="">Loading customers…</option></select></div><div class="f w"><label for="site">Site / Address</label><input id="site"></div><div class="f w"><label for="eng">Engineer</label><input id="eng" placeholder="Engineer name (editable)"></div><div class="f w"><label for="type">Type of Service</label><select id="type" onchange="toggleOtherService()"><option>Maintenance</option><option>Service / Repair</option><option>Installation</option><option>Warranty</option><option>Other</option></select></div><div class="f w" id="otherServiceWrap" style="display:none"><label for="otherService">Please specify other service</label><input id="otherService" placeholder="Enter service type"></div><div class="f"><label for="brand">Machine Brand</label><select id="brand"><option value="">Select customer first</option></select></div><div class="f"><label for="model">Machine Model</label><select id="model"><option value="">Select brand first</option></select></div><div class="f w"><label for="serial">Serial No.</label><select id="serial"><option value="">Select machine</option></select></div><div class="f"><label for="engineModel">Engine Model</label><input id="engineModel" readonly></div>
 <div class="f"><label for="engineSerial">Engine Serial No.</label><input id="engineSerial" readonly></div>
 <div class="f"><label for="commissioningDate">Commissioning Date</label><input id="commissioningDate" type="date" readonly></div>
@@ -739,7 +788,7 @@ function authSubmit(){ /* Supabase integration replaces this function below. */ 
   if(!data||!data.approved){if(online)await sb.auth.signOut();user=null;$('authMsg').textContent=online?'Account not found or not authorized. Please contact Admin.':'Offline access is not activated on this device. Sign in once while online.';return;}
   profile=data;window.svrEngineerProfile=data;role=data.role;window.__imAdmin=role==='admin';myMail=u.email;myName=data.full_name||u.email;
   $('eng').value=myName;$('eng').readOnly=false;$('who').textContent=myName+' · '+role;
-  gate.style.display='none';app.style.display='block';adminPanel.style.display='none';
+  gate.style.display='none';app.style.display='none';$('portalHome').style.display='block';$('co').textContent='iMachinery Operations Portal';document.querySelector('header .hero p').textContent='Service & Operations Management';adminPanel.style.display='none';
   addLogout();await loadCatalogs();if(online)await restoreMsAccount();await loadReports();if(online&&!reportChannel)startRealtime();
   say(online?'Connected. Reports are shared with the iMachinery team.':'Offline mode: reports are saved securely on this device and will sync when connection returns.');
  }
@@ -770,6 +819,8 @@ function authSubmit(){ /* Supabase integration replaces this function below. */ 
  window.openR=function(id){var d=all().find(x=>x.id===id);if(d){if(!window.__imAdmin){say('Saved reports are view-only for engineers.');fill(d);disableEditing();return;}fill(d);scrollTo(0,0);}};
  function disableEditing(){document.querySelectorAll('#appMain input,#appMain textarea,#appMain select,#appMain canvas').forEach(el=>{if(!el.closest('.no-print'))el.disabled=true;});}
  window.showSvrHistory=async function(id){if(!window.__imAdmin)return;const {data,error}=await sb.from('svr_edit_history').select('*').eq('report_id',id).order('edited_at',{ascending:false});let m=document.getElementById('svrHistoryModal');if(!m){m=document.createElement('div');m.id='svrHistoryModal';m.style='position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px';m.innerHTML='<div style="background:var(--card);color:var(--tx);max-height:90vh;overflow:auto;padding:18px;border-radius:12px;width:min(900px,100%)"><button onclick="document.getElementById(\'svrHistoryModal\').remove()">Close</button><div id="svrHistBody"></div></div>';document.body.appendChild(m);}let b=document.getElementById('svrHistBody');if(error){b.textContent=error.message;return;}b.innerHTML=(data||[]).map(x=>'<details><summary>'+esc(x.edited_at)+'</summary><pre>'+esc(JSON.stringify({before:x.before_data,after:x.after_data},null,2))+'</pre></details>').join('')||'No history yet.';};
+ window.showPortalHome=function(){app.style.display='none';$('portalHome').style.display='block';$('co').textContent='iMachinery Operations Portal';document.querySelector('header .hero p').textContent='Service & Operations Management';window.scrollTo(0,0);};
+ window.openSvrModule=function(module){if(module!=='site-visit')return; $('portalHome').style.display='none';app.style.display='block';$('co').textContent='Site Visit Report';document.querySelector('header .hero p').textContent='I Machinery · For heavy equipment & services';window.scrollTo(0,0);};
  window.addEventListener('online',async()=>{if(user){say('Internet restored. Refreshing customer and machine lists…');await loadCatalogs();await syncPendingReports();await loadReportsRemoteOnly();if(!reportChannel)startRealtime();}});window.addEventListener('offline',()=>{if(user)say('You are offline. New reports will be saved on this device.');});
  sb.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user);else setupAuth();});window.addEventListener('load',setupAuth);
 })();
